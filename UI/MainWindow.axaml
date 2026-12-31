@@ -1,0 +1,232 @@
+<Window x:Class="MechrevoModeSwitcher.UI.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:MechrevoModeSwitcher.UI.Views"
+        xmlns:controls="using:MechrevoModeSwitcher.UI.Controls"
+        Title="Mechrevo 模式切换"
+        Width="560" Height="720"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Icon="avares://MechrevoModeSwitcher/Assets/appicon.ico"
+        Classes="page">
+
+    <Window.Resources>
+        <!-- 模式下拉列表条目：预设模式 / 自定义模式分组标题与淡横线分隔 -->
+        <DataTemplate x:Key="ModeItemTemplate">
+            <Grid>
+                <StackPanel IsVisible="{Binding IsHeader}" Margin="12,2,12,4">
+                    <Border Height="1" Background="#1FFFFFFF" Margin="0,2,0,6"
+                            IsVisible="{Binding ShowDivider}" />
+                    <TextBlock Text="{Binding Label}" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+                <TextBlock Text="{Binding Label}" IsVisible="{Binding !IsHeader}"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder" CornerRadius="21" Background="#FF161B26" BorderBrush="#26FFFFFF" BorderThickness="1" ClipToBounds="True">
+        <Grid Margin="16,10,16,14" RowDefinitions="Auto,*">
+
+            <!-- 标题栏 -->
+            <Grid Grid.Row="0" Height="34" Background="Transparent" PointerPressed="TitleBar_PointerPressed">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                    <Button x:Name="BackButton" Content="←" Classes="titlebtn" IsVisible="False"
+                            Click="BackButton_Click" ToolTip.Tip="返回" />
+                    <Border Width="10" Height="10" CornerRadius="5" Background="#FF5B8CFF" />
+                    <TextBlock x:Name="TitleText" Text="Mechrevo 模式切换" FontSize="13" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="SettingsButton" Content="⚙" Classes="titlebtn" Click="SettingsButton_Click" ToolTip.Tip="设置" />
+                    <Button Content="—" Classes="titlebtn" Click="HideButton_Click" ToolTip.Tip="隐藏到托盘" />
+                    <Button Content="✕" Classes="closebtn" Click="HideButton_Click" ToolTip.Tip="隐藏到托盘" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,8,0,0">
+
+                <!-- 主视图：状态 + 核心自动切换总开关 + 关联应用/自定义档 -->
+                <Grid x:Name="MainContainer" RowDefinitions="Auto,Auto,*,Auto">
+
+                    <Border Grid.Row="0" Classes="card" Padding="14,12" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel>
+                                <TextBlock Text="当前性能模式" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock x:Name="CurrentModeText" Text="未连接" FontSize="22" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="320" HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+                                    <Ellipse x:Name="GcuDot" Width="8" Height="8" Fill="{DynamicResource WarningBrush}" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="GcuStatusText" Text="正在连接控制中心…" FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock x:Name="ActivityText" Text="" FontSize="11"
+                                           Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0"
+                                           HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="210" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- 核心总开关：自动切换性能模式 -->
+                    <Border x:Name="AutoSwitchCard" Grid.Row="1" Classes="masterSwitch" Padding="14,12" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border Width="40" Height="40" CornerRadius="13" Background="#2E5B8CFF" VerticalAlignment="Center">
+                                <TextBlock Text="⚡" FontSize="20" Foreground="{DynamicResource AccentBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="自动切换性能模式" FontSize="15" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="打开关联软件时自动切换" FontSize="11"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" x:Name="AutoSwitchCheck" Classes="master"
+                                          OnContent="" OffContent=""
+                                          IsCheckedChanged="AutoSwitchCheck_Changed" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- 规则面板：关联游戏/应用 -->
+                    <Grid Grid.Row="2" RowDefinitions="Auto,*,Auto">
+
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="2,0,0,10">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="软件切换规则" FontSize="14" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="打开关联软件时切换，退出后恢复为下方设定" FontSize="11"
+                                           Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Button Content="选择运行中的软件" Classes="primary" Height="30" Padding="12,0"
+                                        Click="PickProcessFromCurrent_Click" />
+                                <Button Content="选择 exe 文件" Classes="ghost" Height="30" Padding="10,0"
+                                        Click="PickExeForCandidate_Click" />
+                            </StackPanel>
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,-10,0">
+                            <StackPanel Margin="0,0,10,0">
+
+                                <ItemsControl x:Name="RulesList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Classes="card" Padding="14,12" Margin="0,0,0,10">
+                                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                                    <Border Classes="iconTile" Width="52" Height="52" VerticalAlignment="Center">
+                                                        <Panel>
+                                                            <Image Source="{Binding Icon}" Stretch="Uniform" Margin="6"
+                                                                   IsVisible="{Binding HasIcon}" />
+                                                            <TextBlock Text="{Binding Initial}" FontSize="20" FontWeight="Bold"
+                                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                       IsVisible="{Binding NoIcon}"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Panel>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding DisplayName}" FontSize="13" FontWeight="Bold"
+                                                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                                           MaxWidth="190" />
+                                                                <TextBlock Text="{Binding ProcessLine}" FontSize="10"
+                                                                           Foreground="{DynamicResource TextMutedBrush}"
+                                                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                                           MaxWidth="110" />
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                                                                        VerticalAlignment="Center">
+                                                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                                                    <TextBlock Text="启用" FontSize="11"
+                                                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                               VerticalAlignment="Center" />
+                                                                    <ToggleSwitch Classes="compact" OnContent="" OffContent=""
+                                                                                  IsChecked="{Binding Enabled, Mode=OneWay}"
+                                                                                  Click="RuleEnabled_Click" Tag="{Binding Id}"
+                                                                                  ToolTip.Tip="启用或停用此软件切换规则" />
+                                                                </StackPanel>
+                                                                <Button Content="✕" Classes="titlebtn" VerticalAlignment="Center"
+                                                                        Click="RuleDelete_Click" Tag="{Binding Id}"
+                                                                        ToolTip.Tip="移除关联" />
+                                                            </StackPanel>
+                                                        </Grid>
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="打开后切换到" FontSize="11"
+                                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                            <controls:WheelSafeComboBox Classes="cardsel" Width="230" HorizontalAlignment="Left"
+                                                                      ItemsSource="{Binding TargetOptions}"
+                                                                      ItemTemplate="{StaticResource ModeItemTemplate}"
+                                                                      SelectedItem="{Binding SelectedTarget, Mode=OneWay}"
+                                                                      ContainerPrepared="ModeCombo_ContainerPrepared"
+                                                                      SelectionChanged="RuleTarget_SelectionChanged" Tag="{Binding Id}" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock x:Name="EmptyRulesHint" Text="尚未关联软件" TextAlignment="Center"
+                                           Margin="0,14,0,16" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" />
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Border Grid.Row="2" Classes="card" Padding="14,12" Margin="0,10,0,0">
+                            <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12">
+                                <Border Classes="iconTile" Width="52" Height="52" VerticalAlignment="Center">
+                                    <Grid Width="24" Height="22" RowDefinitions="*,*" ColumnDefinitions="*,*"
+                                          RowSpacing="4" ColumnSpacing="4"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Border BorderBrush="#E6EDF5" BorderThickness="1.5" CornerRadius="2.5" />
+                                        <Border Grid.Column="1" BorderBrush="#E6EDF5" BorderThickness="1.5" CornerRadius="2.5" />
+                                        <Border Grid.Row="1" BorderBrush="#E6EDF5" BorderThickness="1.5" CornerRadius="2.5" />
+                                        <Border Grid.Row="1" Grid.Column="1" BorderBrush="#E6EDF5" BorderThickness="1.5" CornerRadius="2.5" />
+                                    </Grid>
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="软件退出后恢复为" FontSize="13" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                <controls:WheelSafeComboBox Grid.Column="2" x:Name="DefaultModeCombo" Classes="cardsel up" Width="230"
+                                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                                          ItemTemplate="{StaticResource ModeItemTemplate}"
+                                          ContainerPrepared="ModeCombo_ContainerPrepared"
+                                          SelectionChanged="DefaultModeCombo_SelectionChanged" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- 底部版本 -->
+                    <Grid Grid.Row="3" Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Spacing="4">
+                            <TextBlock x:Name="VersionText" Text="v0.1.1" FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="BetaText" Text="Beta" FontSize="11"
+                                       Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- 统一窗口内页面：当前进程选择 -->
+                <views:ProcessPickerView x:Name="ProcessPickerPage" IsVisible="False" />
+
+                <!-- 统一窗口内页面：自定义模式列表 -->
+                <views:ProfilesView x:Name="ProfilesPage" IsVisible="False" />
+
+                <!-- 统一窗口内页面：自定义档详情 -->
+                <views:ProfileDetailView x:Name="ProfileDetailPage" IsVisible="False" />
+
+                <!-- 统一窗口内页面：设置 -->
+                <views:SettingsView x:Name="SettingsPage" IsVisible="False" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

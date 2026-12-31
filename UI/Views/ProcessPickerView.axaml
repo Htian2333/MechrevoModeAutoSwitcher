@@ -1,0 +1,48 @@
+<UserControl x:Class="MechrevoModeSwitcher.UI.Views.ProcessPickerView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <Grid Grid.Row="0" Margin="0,0,0,8" ColumnDefinitions="*,Auto">
+            <TextBox x:Name="SearchBox" Classes="field" Watermark="搜索软件名称或路径" TextChanged="SearchBox_TextChanged" />
+            <Button Grid.Column="1" Content="刷新" Classes="ghost" Width="64" Margin="8,0,0,0" Click="Refresh_Click" />
+        </Grid>
+
+        <TextBlock x:Name="StatusText" Grid.Row="1" Text="正在读取运行中的软件…" FontSize="11"
+                   Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,2,6" />
+
+        <Border Grid.Row="2" Classes="card" Padding="5">
+            <ListBox x:Name="ProcessList" Classes="clean rounded"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     SelectionChanged="ProcessList_SelectionChanged"
+                     DoubleTapped="ProcessList_DoubleTapped">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto" Margin="4,2">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{Binding Title}" FontSize="11"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding ExePath}" FontSize="10"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding PidText}" FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Top"
+                                       Margin="8,2,0,0" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,10,0,0">
+            <Button Content="取消" Classes="ghost" Width="78" Click="Cancel_Click" />
+            <Button x:Name="SelectButton" Content="选择此软件" Classes="primary" Width="104"
+                    IsEnabled="False" Click="Select_Click" />
+        </StackPanel>
+    </Grid>
+</UserControl>

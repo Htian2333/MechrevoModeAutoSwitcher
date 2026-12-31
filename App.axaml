@@ -1,0 +1,23 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MechrevoModeSwitcher.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://MechrevoModeSwitcher/UI/Theme.axaml" />
+    </Application.Styles>
+    <Application.Resources>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2F5FA" />
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A7B3C6" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#75829A" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#5B8CFF" />
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#2E5B8CFF" />
+        <SolidColorBrush x:Key="CardBrush" Color="#14FFFFFF" />
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#22FFFFFF" />
+        <SolidColorBrush x:Key="FieldBrush" Color="#14FFFFFF" />
+        <SolidColorBrush x:Key="FieldBorderBrush" Color="#28FFFFFF" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#FF6B7A" />
+        <SolidColorBrush x:Key="SuccessBrush" Color="#3AD6A4" />
+        <SolidColorBrush x:Key="WarningBrush" Color="#FFB85C" />
+    </Application.Resources>
+</Application>

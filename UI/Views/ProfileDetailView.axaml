@@ -1,0 +1,87 @@
+<UserControl x:Class="MechrevoModeSwitcher.UI.Views.ProfileDetailView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-10,0">
+        <StackPanel Margin="0,0,10,0">
+
+            <Border Classes="card" Padding="14,12" Margin="0,0,0,10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel>
+                        <TextBlock x:Name="NameText" FontSize="18" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="InternalText" FontSize="11" Margin="0,4,0,0"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <Border x:Name="CurrentBadge" Grid.Column="1" Background="#2E3AD6A4" CornerRadius="5"
+                            Padding="8,3" VerticalAlignment="Center" IsVisible="False">
+                        <TextBlock Text="当前使用中" FontSize="10" Foreground="{DynamicResource SuccessBrush}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border x:Name="EmptyCard" Classes="card" Padding="16" IsVisible="False">
+                <TextBlock Text="未读取到此模式的参数" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                           HorizontalAlignment="Center" />
+            </Border>
+
+            <StackPanel x:Name="Sections">
+
+                <Border Classes="card" Padding="14,12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="CPU 功耗" FontSize="12" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="持续功耗上限 (PL1)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="Pl1Text" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="短时功耗上限 (PL2)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="Pl2Text" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="瞬时功耗上限 (PL4)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="Pl4Text" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="温度上限偏移 (TCC)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="TccText" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Padding="14,12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="GPU 功耗与频率" FontSize="12" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="显卡功耗上限 (TGP)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="TgpText" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="动态加速功耗 (Dynamic Boost)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="DbText" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+                            <TextBlock Text="显卡核心频率偏移" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="CoreOffsetText" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="显存频率偏移" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock x:Name="MemoryOffsetText" Grid.Column="1" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

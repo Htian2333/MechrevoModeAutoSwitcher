@@ -1,0 +1,100 @@
+<UserControl x:Class="MechrevoModeSwitcher.UI.Views.SettingsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:MechrevoModeSwitcher.UI.Controls">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-10,0">
+        <StackPanel Spacing="10" Margin="0,0,10,0">
+
+            <Border Classes="card navcard" Padding="14,12" Cursor="Hand" Tapped="ProfilesRow_Tapped">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="自定义模式" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="查看各档位参数" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="›" FontSize="18"
+                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Border Classes="card" Padding="14,12">
+                <StackPanel Spacing="10">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="预设规则" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="导出或导入关联软件规则" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button x:Name="ExportRulesButton" Content="导出预设规则" Classes="ghost" Height="30" Padding="0"
+                                HorizontalAlignment="Stretch" Click="ExportRules_Click" />
+                        <Button Grid.Column="1" x:Name="ImportRulesButton" Content="导入预设规则" Classes="ghost" Height="30"
+                                Padding="0" HorizontalAlignment="Stretch" Click="ImportRules_Click" />
+                    </Grid>
+                    <TextBlock x:Name="RulesIoStatusText" FontSize="11"
+                               Foreground="{DynamicResource TextMutedBrush}" IsVisible="False"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Padding="14,12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="通知" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="模式切换时弹出通知" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" x:Name="NotificationsCheck" Classes="compact"
+                                  OnContent="" OffContent="" VerticalAlignment="Center"
+                                  IsCheckedChanged="NotificationsCheck_Changed" />
+                </Grid>
+            </Border>
+
+            <Border Classes="card" Padding="14,12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="通知停留时长" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="通知完整显示的时长" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <controls:WheelSafeComboBox Grid.Column="1" x:Name="HoldCombo" Classes="cardsel" Width="110"
+                                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                SelectionChanged="HoldCombo_SelectionChanged" />
+                </Grid>
+            </Border>
+
+            <Border Classes="card" Padding="14,12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="开机自启" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="登录 Windows 后在托盘中后台运行" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" x:Name="StartupCheck" Classes="compact"
+                                  OnContent="" OffContent="" VerticalAlignment="Center"
+                                  IsCheckedChanged="StartupCheck_Changed" />
+                </Grid>
+            </Border>
+
+            <Border Classes="card" Padding="14,12">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="屏蔽系统进程" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="选择运行中的软件时屏蔽系统相关进程" FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" x:Name="FilterSystemProcessesCheck" Classes="compact"
+                                  OnContent="" OffContent="" VerticalAlignment="Center"
+                                  IsCheckedChanged="FilterSystemProcessesCheck_Changed" />
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
