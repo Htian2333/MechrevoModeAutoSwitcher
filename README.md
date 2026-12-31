@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="asstets/icon.png" alt="Logo" width="96" height="96">
+<img asstets="asstets/icon.png" alt="Logo" width="96" height="96">
 
 # Mechrevo GCU AUTO Mode Switcher
 
